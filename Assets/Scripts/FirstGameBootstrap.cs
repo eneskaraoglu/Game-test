@@ -38,17 +38,32 @@ public class FirstGameBootstrap : MonoBehaviour
         obj.tag = "Player";
 
         var renderer = obj.AddComponent<SpriteRenderer>();
-        renderer.sprite = SpriteFactory.GetSquareSprite();
-        renderer.color = Color.red;
+        var playerSprite = Resources.Load<Sprite>("Sprites/player");
+        renderer.sprite = playerSprite != null ? playerSprite : SpriteFactory.GetSquareSprite();
+        renderer.color = Color.white;
 
-        obj.transform.localScale = new Vector3(0.8f, 1.2f, 1f);
+        SetSpriteWorldSize(obj.transform, renderer.sprite, new Vector2(0.8f, 1.2f));
 
         obj.AddComponent<BoxCollider2D>();
         var body = obj.AddComponent<Rigidbody2D>();
         body.gravityScale = 3f;
         body.freezeRotation = true;
 
+        obj.AddComponent<PlayerSpriteAnimator>();
         return obj.AddComponent<PlayerController2D>();
+    }
+
+    private static void SetSpriteWorldSize(Transform target, Sprite sprite, Vector2 worldSize)
+    {
+        if (sprite == null || sprite.bounds.size.x <= 0f || sprite.bounds.size.y <= 0f)
+        {
+            target.localScale = new Vector3(worldSize.x, worldSize.y, 1f);
+            return;
+        }
+
+        float scaleX = worldSize.x / sprite.bounds.size.x;
+        float scaleY = worldSize.y / sprite.bounds.size.y;
+        target.localScale = new Vector3(scaleX, scaleY, 1f);
     }
 
     private static void CreateLevel()
