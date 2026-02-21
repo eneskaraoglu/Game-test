@@ -39,7 +39,7 @@ public class FirstGameBootstrap : MonoBehaviour
 
         var renderer = obj.AddComponent<SpriteRenderer>();
         renderer.sprite = SpriteFactory.GetSquareSprite();
-        renderer.color = new Color(0.2f, 0.8f, 1f);
+        renderer.color = Color.red;
 
         obj.transform.localScale = new Vector3(0.8f, 1.2f, 1f);
 
@@ -57,6 +57,12 @@ public class FirstGameBootstrap : MonoBehaviour
         CreateBlock("PlatformA", new Vector3(-2.5f, -1.5f, 0f), new Vector2(3f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
         CreateBlock("PlatformB", new Vector3(1.5f, -0.3f, 0f), new Vector2(3f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
         CreateBlock("PlatformC", new Vector3(5.5f, 1f, 0f), new Vector2(3f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
+        CreateBlock("PlatformD", new Vector3(-2.5f, 1f, 0f), new Vector2(3f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
+        CreateBlock("PlatformE", new Vector3(0f, 2.2f, 0f), new Vector2(2.5f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
+        CreateBlock("PlatformF", new Vector3(3.2f, 3f, 0f), new Vector2(2.2f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
+        CreateBlock("PlatformG", new Vector3(6.2f, 3.6f, 0f), new Vector2(2.2f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
+        CreateBlock("PlatformH", new Vector3(-5.2f, 0.4f, 0f), new Vector2(2.2f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
+        CreateBlock("PlatformI", new Vector3(-6.8f, 4f, 0f), new Vector2(1.8f, 0.5f), new Color(0.35f, 0.65f, 0.95f));
 
         var goal = CreateBlock("Goal", new Vector3(7.3f, 2f, 0f), new Vector2(0.8f, 2.5f), new Color(1f, 0.85f, 0.15f), true);
         goal.AddComponent<GoalTrigger>();

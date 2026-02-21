@@ -16,6 +16,7 @@ ExportedObj/
 .consulo/
 .idea/
 .vscode/
+.vs/
 *.csproj
 *.unityproj
 *.sln
